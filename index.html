@@ -193,7 +193,8 @@
   .scroll-btns button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
   .scroll-btns button:hover { border-color: var(--primary); color: var(--primary); }
   .scroll-btns svg { width: 16px; height: 16px; }
-  .amb-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; scroll-behavior: smooth; }
+  .amb-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: none; }
+  .amb-grid::-webkit-scrollbar { display: none; }
   .amb-grid:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; border-radius: 12px; }
   .amb { flex: 0 0 220px; scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; transition: border-color .2s, transform .2s; }
   .amb:hover, .amb.hl { border-color: var(--accent); transform: translateY(-2px); }
@@ -363,16 +364,6 @@
           </div>
         </article>
         <article class="group">
-          <h3>Language-aware querying</h3>
-          <ul>
-            <li>Querying knowledge graphs in any language</li>
-            <li>Language-aware retrieval and answering</li>
-          </ul>
-          <div class="leads">
-            <div class="lead-row"><span class="avatar" aria-hidden="true">JR</span><div><span class="role">Lead</span><span class="name">Jože Rožanec</span></div></div>
-          </div>
-        </article>
-        <article class="group">
           <h3>Media intelligence</h3>
           <ul>
             <li>Multilingual media monitoring</li>
@@ -420,14 +411,13 @@
           <div>
             <p class="kicker">Extracted triple with supporting evidence</p>
 <pre class="json">{
-  <span class="k">"head"</span>: <span class="v">"Sam"</span>,
-  <span class="k">"relation"</span>: <span class="v">"memberOf"</span>,
-  <span class="k">"tail"</span>: <span class="v">"Blue Association"</span>,
-  <span class="k">"evidence"</span>: <span class="v">"Sam joined the Mavi
-               Association in 2022."</span>
+  <span class="k">"head"</span>: <span class="v">"Proteus"</span>,
+  <span class="k">"relation"</span>: <span class="v">"livesIn"</span>,
+  <span class="k">"tail"</span>: <span class="v">"Postojna Cave"</span>,
+  <span class="k">"evidence"</span>: <span class="v">"The proteus lives in Postojna Cave in Slovenia."</span>
 }</pre>
             <p class="kicker" style="margin-top:14px">Language-independent form</p>
-            <pre class="json">{<span class="v">Q22686</span>, officialName, <span class="v">Q11696</span>}</pre>
+            <pre class="json">{<span class="v">Q15856</span>, habitat, <span class="v">Q35509</span>}</pre>
           </div>
         </div>
         <div class="schedule" data-open="2026-11-21" data-close="2026-12-21">
@@ -445,7 +435,7 @@
             <ul>
               <li>One shared domain across all languages</li>
               <li>English and one additional language</li>
-              <li>A predefined schema of 4–5 relation types (e.g. <a href="https://dbpedia.org/page/Politician" target="_blank" rel="noopener">DBpedia Politician</a>)</li>
+              <li>A predefined schema of 4–5 relation types (e.g. <a href="https://dbpedia.org/page/Amphibian" target="_blank" rel="noopener">DBpedia Amphibian</a>)</li>
               <li>Two or three multilingual LLMs</li>
               <li>30–40 aligned passages per language, with human-annotated reference triples expressing equivalent information</li>
               <li>Entity mentions mapped to language-independent IDs; relations mapped to the schema</li>
@@ -506,7 +496,7 @@
           <button type="button" data-dir="1" aria-label="Scroll ambassadors right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
         </div>
       </div>
-      <div class="amb-grid" id="amb-grid" tabindex="0" role="region" aria-label="Ambassadors, scrollable"></div>
+      <div class="amb-grid" id="amb-grid" tabindex="0" role="region" aria-label="Ambassadors" aria-roledescription="carousel"></div>
 
     </div>
   </section>
@@ -617,7 +607,11 @@
     { name: "Erjon Duka", country: "Albania", code: "AL", iso: "008" },
     { name: "Ana Maria Ghiran", country: "Romania", code: "RO", iso: "642" },
     { name: "Agata Górecka", country: "Poland", code: "PL", iso: "616" },
-    { name: "Jože Rožanec", country: "Slovenia", code: "SI", iso: "705" }
+    { name: "Jože Rožanec", country: "Slovenia", code: "SI", iso: "705" },
+    { name: "Sadeq Darrab", country: "Germany", code: "DE", iso: "276" },
+    { name: "Kajal Pourjalil", country: "Turkey", code: "TR", iso: "792" },
+    { name: "Ahmet Cumhur Öztürk", country: "Turkey", code: "TR", iso: "792" },
+    { name: "Caner Erden", country: "Turkey", code: "TR", iso: "792" }
   ];
 
   // Supporting projects, as listed on kgell-cost.eu/events/speaker-series: { name, description, url, logo }
@@ -765,16 +759,50 @@
     });
   });
 
-  document.getElementById("amb-grid").innerHTML = AMBASSADORS.map(a => `
-    <article class="amb" data-iso="${a.iso}">
+  function ambassadorCard(a, clone) {
+    return `
+    <article class="amb" data-iso="${a.iso}"${clone ? ' data-clone="true" aria-hidden="true"' : ""}>
       <div class="cc"><span>Ambassador</span><span>${a.code}</span></div>
       <span class="avatar" aria-hidden="true">${initials(a.name)}</span>
       <div><div class="name">${esc(a.name)}</div><div class="country">${esc(a.country)}</div></div>
-    </article>`).join("");
-
+    </article>`;
+  }
   const ambRow = document.getElementById("amb-grid");
+  const oneSet = AMBASSADORS.map(a => ambassadorCard(a, false)).join("");
+  const cloneSet = AMBASSADORS.map(a => ambassadorCard(a, true)).join("");
+  ambRow.innerHTML = cloneSet + cloneSet + oneSet + cloneSet + cloneSet;
+
+  const stride = () => {
+    const cards = ambRow.querySelectorAll(".amb");
+    return cards[1].offsetLeft - cards[0].offsetLeft;
+  };
+  const setWidth = () => stride() * AMBASSADORS.length;
+  let recentering = false;
+  function recenter() {
+    if (recentering) return;
+    const w = setWidth();
+    if (!w) return;
+    const origin = w * 2;
+    let next = ambRow.scrollLeft;
+    while (next < origin) next += w;
+    while (next >= origin + w) next -= w;
+    if (Math.abs(next - ambRow.scrollLeft) < 1) return;
+    recentering = true;
+    ambRow.style.scrollBehavior = "auto";
+    ambRow.scrollLeft = next;
+    ambRow.style.scrollBehavior = "";
+    requestAnimationFrame(() => { recentering = false; });
+  }
+  ambRow.style.scrollBehavior = "auto";
+  ambRow.scrollLeft = setWidth() * 2;
+  ambRow.style.scrollBehavior = "";
+  ambRow.addEventListener("scrollend", recenter);
+  window.addEventListener("resize", recenter);
+
   document.querySelectorAll(".scroll-btns button").forEach(b => {
-    b.addEventListener("click", () => ambRow.scrollBy({ left: Number(b.dataset.dir) * 240 }));
+    b.addEventListener("click", () => {
+      ambRow.scrollBy({ left: Number(b.dataset.dir) * stride(), behavior: "smooth" });
+    });
   });
   document.getElementById("map-n").textContent = new Set(AMBASSADORS.map(a => a.iso)).size;
 
@@ -791,19 +819,24 @@
     import("https://esm.sh/topojson-client@3"),
     fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(r => r.json())
   ]).then(([d3, topojson, world]) => {
-    const covered = new Map(AMBASSADORS.map(a => [a.iso, a]));
+    const covered = new Map();
+    AMBASSADORS.forEach(a => {
+      if (!covered.has(a.iso)) covered.set(a.iso, []);
+      covered.get(a.iso).push(a);
+    });
     const countries = topojson.feature(world, world.objects.countries).features;
-    const projection = d3.geoConicConformal().center([13, 50]).parallels([35, 65]).scale(820).translate([400, 270]);
+    const projection = d3.geoConicConformal().center([15, 48]).parallels([35, 65]).scale(720).translate([390, 250]);
     const path = d3.geoPath(projection);
     const svg = document.getElementById("amb-map");
     const shapes = countries.map(f => {
-      const a = covered.get(f.id);
-      return `<path class="land${a ? " covered" : ""}" d="${path(f) || ""}"${a ? ` data-iso="${f.id}"` : ""}><title>${esc(f.properties.name)}${a ? " · " + esc(a.name) : ""}</title></path>`;
+      const people = covered.get(f.id);
+      return `<path class="land${people ? " covered" : ""}" d="${path(f) || ""}"${people ? ` data-iso="${f.id}"` : ""}><title>${esc(f.properties.name)}${people ? " · " + people.map(a => esc(a.name)).join(", ") : ""}</title></path>`;
     }).join("");
-    const labels = AMBASSADORS.map(a => {
+    const labels = [...covered.values()].map(people => {
+      const a = people[0];
       const f = countries.find(c => c.id === a.iso);
       if (!f) return "";
-      const [x, y] = path.centroid(a.iso === "250" ? { type: "Feature", geometry: { type: "Polygon", coordinates: [[[2.3, 47], [2.4, 47], [2.4, 47.1], [2.3, 47]]] } } : f);
+      const [x, y] = a.iso === "250" ? projection([2.5, 46.6]) : path.centroid(f);
       return `<text class="pin-label" x="${x}" y="${y}" text-anchor="middle" dy="4">${a.code}</text>`;
     }).join("");
     svg.innerHTML = shapes + labels;
