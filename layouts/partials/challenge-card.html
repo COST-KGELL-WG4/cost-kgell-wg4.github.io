@@ -1,0 +1,6 @@
+<a class="card" href="{{ .RelPermalink }}">
+  {{ with .Params.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
+  <h2>{{ .Title }}</h2>
+  {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+  <span class="more">Read the brief</span>
+</a>

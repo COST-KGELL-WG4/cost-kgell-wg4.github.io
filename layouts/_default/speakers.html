@@ -1,0 +1,30 @@
+{{ define "main" }}
+  <div class="wrap list-page">
+    <p class="kicker">{{ .Site.Params.action }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+    <div class="sessions">
+      {{ range site.Data.speakers }}
+        {{ $when := time .date }}
+        <article class="session">
+          <div class="session-when">
+            <p class="session-month">{{ $when.Format "January 2006" }}</p>
+            {{ if .date_known }}
+              <p>{{ $when.Format "Monday, 2 January" }}</p>
+            {{ else }}
+              <p>Date to be announced</p>
+            {{ end }}
+            <p>{{ .time }}</p>
+          </div>
+          <div>
+            <p class="kicker">{{ .kind }}{{ if $when.After (now) }} · Upcoming{{ else }} · Past{{ end }}</p>
+            <h2>{{ .title }}</h2>
+            <p class="person-name">{{ .speaker }}</p>
+            {{ with .affiliation }}<p class="session-aff">{{ . }}</p>{{ end }}
+            {{ partial "profile-links.html" .links }}
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

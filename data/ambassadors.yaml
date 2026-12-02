@@ -1,0 +1,22 @@
+- name: Sadeq Darrab
+  country: Germany
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/sadeqdarrab
+- name: Kajal Pourjalil
+  country: Turkey
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/kajalpourjalil
+- name: Ahmet Cumhur Öztürk
+  country: Turkey
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/ahmet-cumhur-ozturk-251518288
+- name: Caner Erden
+  country: Turkey
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/canererden
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=W4EALHAAAAAJ

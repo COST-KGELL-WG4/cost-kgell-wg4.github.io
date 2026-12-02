@@ -1,0 +1,94 @@
+- date: "2026-10-20"
+  date_known: true
+  time: "13:00–14:00 CEST"
+  kind: Tutorial
+  title: Building Your First Knowledge Graph with Neo4j
+  speaker: Jamal Nasir
+  affiliation: University of Galway, Ireland
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/jamal-nasir-44153ba
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=V86JSRwAAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/68/10265
+- date: "2026-11-24"
+  date_known: true
+  time: "13:00–14:00 CET"
+  kind: Talk
+  title: Verbalising Knowledge Graphs into Multiple Languages
+  speaker: Claire Gardent
+  affiliation: CNRS / LORIA, Nancy, France
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/claire-gardent-0a75851a5
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=gHC1paQAAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/71/6819
+- date: "2027-01-26"
+  date_known: true
+  time: "13:00–14:00 CET"
+  kind: Talk
+  title: "The More You Know: Towards Knowledgeable Multilingual LLMs"
+  speaker: Gerard de Melo
+  affiliation: Hasso Plattner Institute / University of Potsdam, Germany
+  links:
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=WCQXaGkAAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/86/1747
+- date: "2027-03-11"
+  date_known: true
+  time: "13:00–14:00 CET"
+  kind: Talk
+  title: On Language Models and Knowledge Bases
+  speaker: Fabian Suchanek
+  affiliation: Télécom Paris, Institut Polytechnique de Paris, France
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/fabian-suchanek-235582236
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=djtZhi8AAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/13/1396
+- date: "2027-04-01"
+  date_known: false
+  time: "13:00 CEST"
+  kind: Talk
+  title: Title to be announced
+  speaker: Artem Revenko
+  affiliation: Graphwise (Semantic Web Company), Vienna, Austria
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/artemrevenko
+    - label: DBLP
+      url: https://dblp.org/pid/87/10894
+- date: "2027-05-11"
+  date_known: true
+  time: "13:00–14:00 CEST"
+  kind: Talk
+  title: Using Knowledge Graphs to Train LLMs
+  speaker: Marko Robnik-Šikonja
+  affiliation: University of Ljubljana, Slovenia
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/marko-robnik-šikonja-430a5
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=Bo-VQjkAAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/27/3905
+- date: "2027-07-06"
+  date_known: true
+  time: "13:00–14:00 CEST"
+  kind: Talk
+  title: "DBnary: Turning 27 Wiktionary Language Editions into an Actionable Lexical Layer for Ontologies"
+  speaker: Gilles Sérasset
+  affiliation: Université Grenoble Alpes, France
+  links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/gillesserasset
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=0MNtb6cAAAAJ
+    - label: DBLP
+      url: https://dblp.org/pid/68/5446
