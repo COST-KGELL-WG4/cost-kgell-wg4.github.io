@@ -1,8 +1,0 @@
-{{ with . }}
-  <p class="profile-links">
-    {{ range $i, $link := . }}
-      {{ if $i }}<span class="profile-sep" aria-hidden="true">·</span>{{ end }}
-      <a href="{{ $link.url }}">{{ $link.label }}</a>
-    {{ end }}
-  </p>
-{{ end }}
